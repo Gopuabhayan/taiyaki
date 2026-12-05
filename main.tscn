@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d2v2pl46wy3pq"]
+
+[ext_resource type="Script" uid="uid://c8ynokvg1x5gr" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://mfgyq72xr465" path="res://cat.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://brp6qufmjmuqh" path="res://player.gd" id="2_1bvp3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1afxi"]
+radius = 65.192024
+
+[node name="Node" type="Node" unique_id=348329602]
+script = ExtResource("1_h2yge")
+
+[node name="background" type="Sprite2D" parent="." unique_id=454037364]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1003008766]
+position = Vector2(191, 204)
+script = ExtResource("2_1bvp3")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=2087614489]
+position = Vector2(10.000015, 16)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=828131538]
+position = Vector2(10.9999695, 17)
+shape = SubResource("CircleShape2D_1afxi")
+
+[node name="Timer" type="Timer" parent="." unique_id=317059981]
+autostart = true
+
+[node name="Score" type="Label" parent="." unique_id=137717912]
+offset_left = 412.0
+offset_top = 4.0
+offset_right = 473.0
+offset_bottom = 27.0
+text = "Score: 0"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
