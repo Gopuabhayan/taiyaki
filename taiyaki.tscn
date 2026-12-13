@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://b7ulvtk620s21" path="res://fish-Photoroom.png" id="2_o05co"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1afxi"]
-radius = 25.0
+radius = 31.016125
 
 [node name="taiyaki" type="Area2D" unique_id=1994337341]
 script = ExtResource("1_tj7v3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2145353263]
-position = Vector2(131.99998, 203.99998)
-scale = Vector2(0.1, 0.1)
+position = Vector2(132.525, 203.375)
+scale = Vector2(0.10142086, 0.10301199)
 texture = ExtResource("2_o05co")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465724653]
