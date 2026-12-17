@@ -8,6 +8,18 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_1afxi"]
 radius = 80.47437
 
+[sub_resource type="LabelSettings" id="LabelSettings_small"]
+font_size = 12
+font_color = Color(1, 1, 1, 1)
+outline_size = 4
+outline_color = Color(0.04, 0.06, 0.12, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_big"]
+font_size = 20
+font_color = Color(1, 0.96, 0.78, 1)
+outline_size = 6
+outline_color = Color(0.12, 0.05, 0.02, 1)
+
 [node name="Node" type="Node" unique_id=348329602]
 script = ExtResource("1_h2yge")
 
@@ -35,11 +47,49 @@ shape = SubResource("CircleShape2D_1afxi")
 [node name="Timer" type="Timer" parent="." unique_id=317059981]
 autostart = true
 
+[node name="HudBar" type="ColorRect" parent="."]
+z_index = 10
+offset_right = 480.0
+offset_bottom = 36.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4)
+
 [node name="Score" type="Label" parent="." unique_id=137717912]
-offset_left = 412.0
+z_index = 10
+offset_left = 340.0
 offset_top = 4.0
-offset_right = 473.0
-offset_bottom = 27.0
+offset_right = 472.0
+offset_bottom = 24.0
 text = "Score: 0"
+label_settings = SubResource("LabelSettings_small")
+horizontal_alignment = 2
+
+[node name="Level" type="Label" parent="."]
+z_index = 10
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 220.0
+offset_bottom = 20.0
+text = "Level 1"
+label_settings = SubResource("LabelSettings_small")
+
+[node name="Goal" type="Label" parent="."]
+z_index = 10
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 220.0
+offset_bottom = 34.0
+text = "Caught 0 / 5"
+label_settings = SubResource("LabelSettings_small")
+
+[node name="Message" type="Label" parent="."]
+z_index = 10
+offset_left = 40.0
+offset_top = 96.0
+offset_right = 440.0
+offset_bottom = 168.0
+label_settings = SubResource("LabelSettings_big")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
